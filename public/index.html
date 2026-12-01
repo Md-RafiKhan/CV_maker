@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F6B5C">
+<meta name="description" content="Enter your details once and download a CV in the format each country expects.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CV Maker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/png/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icons/png/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/ios/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/ios/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/ios/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/ios/apple-touch-icon-180.png">
+<title>Country CV Maker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="auth" data-view="edit">
+
+<section id="auth" class="gate">
+  <div class="gate-card">
+    <div class="brand">Country CV Maker</div>
+    <h1 id="authTitle">Log in</h1>
+    <form id="authForm" class="authform" novalidate>
+      <label class="f" id="nameRow" hidden><span>Full name</span><input id="authName" type="text" autocomplete="name" maxlength="80"></label>
+      <label class="f" id="emailRow"><span>Email address</span><input id="authEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" maxlength="320" required></label>
+      <label class="f" id="passRow"><span>Password</span><input id="authPass" type="password" autocomplete="current-password" maxlength="200" required></label>
+      <p class="hint" id="passHint" hidden>Use at least 8 characters.</p>
+      <label class="check"><input id="showPw" type="checkbox"> Show password</label>
+      <p class="err" id="authErr" role="alert" hidden></p>
+      <p class="info" id="authInfo" role="status" hidden></p>
+      <button class="primary" id="authSubmit" type="submit">Log in</button>
+      <button class="linkbtn" id="authForgot" type="button">Forgot your password?</button>
+    </form>
+    <p id="authSwitchRow"><span id="authSwitchText">New here?</span> <button class="linkbtn" id="authSwitch" type="button" data-to="register">Create an account</button></p>
+    <p class="err" id="setupNote" hidden>This copy is not connected to Supabase yet. Open <b>public/config.js</b>, add your Supabase URL and anon key, then reload.</p>
+    <button class="installBtn" type="button" hidden>Install the app on this device</button>
+    <p class="hint iosHint" hidden>On iPhone: tap the Share button, then "Add to Home Screen".</p>
+  </div>
+</section>
+
+<div class="wrap" id="app" hidden>
+  <header class="bar">
+    <div class="brand">Country CV Maker<small>enter once, export in any country's format</small></div>
+    <div class="bar-r">
+      <span id="saveStatus" role="status"></span>
+      <button id="btnProfile" type="button">My profile: <span id="whoName"></span></button>
+      <button id="btnLogout" type="button">Log out</button>
+      <button class="installBtn" type="button" hidden>Install app</button>
+      <button id="btnDownload" class="primary" type="button">Download PDF</button>
+    </div>
+  </header>
+
+  <section id="profileView" class="prof" hidden aria-label="My profile">
+    <div><button id="profBack" type="button">Back to my CVs</button></div>
+    <h2>My profile</h2>
+
+    <fieldset><legend>Name</legend>
+      <form id="nameForm">
+        <label class="f"><span>Full name</span><input id="fName" type="text" maxlength="80" autocomplete="name" required></label>
+        <div class="row"><button type="submit" class="primary">Save name</button><p class="msg" id="nameMsg" role="status"></p></div>
+      </form>
+    </fieldset>
+
+    <fieldset><legend>Email address</legend>
+      <form id="emailForm">
+        <p class="hint">Current email: <b id="profEmailNow"></b></p>
+        <label class="f"><span>New email address</span><input id="fEmail" type="email" autocomplete="email" maxlength="320" required></label>
+        <label class="f"><span>Current password</span><input id="fEmailPw" type="password" autocomplete="current-password" required></label>
+        <div class="row"><button type="submit" class="primary">Change email</button><p class="msg" id="emailMsg" role="status"></p></div>
+      </form>
+    </fieldset>
+
+    <fieldset><legend>Password</legend>
+      <form id="passForm">
+        <label class="f"><span>Current password</span><input id="fOld" type="password" autocomplete="current-password" required></label>
+        <label class="f"><span>New password (8 or more characters)</span><input id="fNew" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="f"><span>Repeat new password</span><input id="fNew2" type="password" autocomplete="new-password" required></label>
+        <div class="row"><button type="submit" class="primary">Change password</button><p class="msg" id="passMsg" role="status"></p></div>
+      </form>
+    </fieldset>
+
+    <fieldset><legend>Sessions</legend>
+      <p class="hint">Log out everywhere if you used a shared or public computer.</p>
+      <div class="row"><button id="btnLogoutAll" type="button">Log out on all devices</button><p class="msg" id="sessMsg" role="status"></p></div>
+    </fieldset>
+
+    <fieldset><legend>Delete account</legend>
+      <form id="delForm">
+        <p class="hint">This permanently deletes your account and every saved CV.</p>
+        <label class="f"><span>Current password</span><input id="fDelPw" type="password" autocomplete="current-password" required></label>
+        <div class="row"><button id="delGo" type="submit" class="danger">Delete my account</button><p class="msg" id="delMsg" role="status"></p></div>
+      </form>
+    </fieldset>
+  </section>
+
+  <div id="mainView">
+    <section class="picker" aria-label="CV and country">
+      <div class="cvrow">
+        <label>My CVs<select id="cvSelect"></select></label>
+        <label>CV name<input id="cvName" type="text" maxlength="60"></label>
+        <button id="btnNew" type="button">New CV</button>
+        <button id="btnDup" type="button">Duplicate</button>
+        <button id="btnDel" type="button" class="danger">Delete</button>
+      </div>
+      <div class="countries" id="countries" role="radiogroup" aria-label="Country format"></div>
+      <div class="tip" id="tip"></div>
+    </section>
+
+    <nav class="tabs" aria-label="View">
+      <button type="button" id="tabEdit" aria-pressed="true">Edit</button>
+      <button type="button" id="tabPrev" aria-pressed="false">Preview</button>
+    </nav>
+
+    <main class="work">
+      <section id="editor" aria-label="CV details"></section>
+      <section id="previewPane" aria-label="Preview">
+        <div class="pinfo"><span id="pageInfo"></span><span id="fmtInfo"></span></div>
+        <div id="latinWarn" class="notice" hidden>This prototype's PDF fonts cover Latin letters only (English, German, French and similar). Other scripts such as Bangla, Arabic or Chinese appear as "?" until a font is embedded.</div>
+        <div class="sheet"><div id="paper" class="paper"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
