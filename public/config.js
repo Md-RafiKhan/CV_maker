@@ -4,6 +4,6 @@
 //   SUPABASE_ANON_KEY = "anon public" key  (safe to publish: Row Level Security protects the data)
 // NEVER put the "service_role" key in this file.
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_URL: "https://kcshauvgxupvczkerlub.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_SFAEf5RH-D28WKh8YjgczA_P-UyYA3-"
 };
